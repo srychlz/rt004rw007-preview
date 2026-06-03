@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RT 004 RW 007 GG KENANGA HIJAU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8f9fa; color: #333; }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3f 50%, #1a3a2a 100%);
+            color: #fff;
+            padding: 60px 24px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            backdrop-filter: blur(4px);
+        }
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 15px;
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a472a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 .icon { font-size: 24px; }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .info-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .info-item .label {
+            font-size: 12px;
+            color: #888;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .info-item .value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a472a;
+        }
+
+        /* Pengurus */
+        .pengurus-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+        .pengurus-card {
+            background: linear-gradient(135deg, #f0f7f2 0%, #e8f5e9 100%);
+            border-radius: 12px;
+            padding: 18px 12px;
+            text-align: center;
+        }
+        .pengurus-card .jabatan {
+            font-size: 11px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .pengurus-card .nama {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a472a;
+        }
+        .pengurus-card .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #c8e6c9;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Kegiatan */
+        .kegiatan-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .kegiatan-item:last-child { border-bottom: none; }
+        .kegiatan-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .kegiatan-icon.rapat { background: #e3f2fd; }
+        .kegiatan-icon.bakti { background: #fff3e0; }
+        .kegiatan-icon.acara { background: #fce4ec; }
+        .kegiatan-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .kegiatan-info p {
+            font-size: 13px;
+            color: #888;
+            line-height: 1.4;
+        }
+
+        /* Kontak */
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .kontak-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .kontak-item .k-icon {
+            font-size: 20px;
+        }
+        .kontak-item .k-info .k-label {
+            font-size: 11px;
+            color: #888;
+        }
+        .kontak-item .k-info .k-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Pengumuman */
+        .pengumuman-item {
+            padding: 14px;
+            background: #fffde7;
+            border-left: 4px solid #ffc107;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 12px;
+        }
+        .pengumuman-item .p-date {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        .pengumuman-item .p-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .pengumuman-item .p-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Iuran */
+        .iuran-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .iuran-table th, .iuran-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .iuran-table th {
+            font-size: 12px;
+            color: #888;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .iuran-table td {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .iuran-table .nominal {
+            font-weight: 700;
+            color: #1a472a;
+        }
+
+        /* Galeri placeholder */
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+        .galeri-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 16px;
+            font-size: 12px;
+            color: #aaa;
+            line-height: 1.6;
+        }
+        .footer a { color: #1a472a; text-decoration: none; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 24px; }
+            .pengurus-grid { grid-template-columns: 1fr 1fr; }
+            .kontak-grid { grid-template-columns: 1fr; }
+            .galeri-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+    <div class="hero-badge">🏘️ Website Resmi Warga</div>
+    <h1>RT 004 RW 007</h1>
+    <p>Gang Kenanga Hijau — Lingkungan yang Asri, Aman, dan Harmonis</p>
+</div>
+
+<div class="container">
+
+    <!-- Profil -->
+    <div class="card">
+        <h2><span class="icon">📋</span> Profil RT</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="label">RT</div>
+                <div class="value">004</div>
+            </div>
+            <div class="info-item">
+                <div class="label">RW</div>
+                <div class="value">007</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Gang</div>
+                <div class="value">Kenanga Hijau</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Jumlah KK</div>
+                <div class="value">... KK</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pengurus -->
+    <div class="card">
+        <h2><span class="icon">👥</span> Pengurus RT</h2>
+        <div class="pengurus-grid">
+            <div class="pengurus-card">
+                <div class="avatar">👨‍💼</div>
+                <div class="jabatan">Ketua RT</div>
+                <div class="nama">[Nama]</div>
+            </div>
+            <div class="pengurus-card">
+                <div class="avatar">📝</div>
+                <div class="jabatan">Sekretaris</div>
+                <div class="nama">[Nama]</div>
+            </div>
+            <div class="pengurus-card">
+                <div class="avatar">💰</div>
+                <div class="jabatan">Bendahara</div>
+                <div class="nama">[Nama]</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kegiatan -->
+    <div class="card">
+        <h2><span class="icon">📅</span> Kegiatan & Jadwal</h2>
+        <div class="kegiatan-item">
+            <div class="kegiatan-icon rapat">🤝</div>
+            <div class="kegiatan-info">
+                <h3>Rapat Rutin</h3>
+                <p>Setiap Minggu pertama, pukul 09.00 WIB</p>
+            </div>
+        </div>
+        <div class="kegiatan-item">
+            <div class="kegiatan-icon bakti">🧹</div>
+            <div class="kegiatan-info">
+                <h3>Kerja Bakti</h3>
+                <p>Setiap Minggu, pukul 07.00 WIB — Bergilir per blok</p>
+            </div>
+        </div>
+        <div class="kegiatan-item">
+            <div class="kegiatan-icon acara">🎉</div>
+            <div class="kegiatan-info">
+                <h3>Perayaan</h3>
+                <p>17 Agustus • Halal Bihalal • Maulid Nabi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pengumuman -->
+    <div class="card">
+        <h2><span class="icon">📌</span> Pengumuman</h2>
+        <div class="pengumuman-item">
+            <div class="p-date">1 Juni 2026</div>
+            <div class="p-title">Kerja Bakti Bulanan</div>
+            <div class="p-desc">Minggu, 2 Juni 2026 pukul 07.00 WIB. Kumpul di depan pos ronda. Diharapkan kehadiran semua warga.</div>
+        </div>
+        <div class="pengumuman-item">
+            <div class="p-date">28 Mei 2026</div>
+            <div class="p-title">Iuran RT Bulan Juni</div>
+            <div class="p-desc">Iuran RT bulan Juni sudah bisa dibayarkan ke Bendahara paling lambat tanggal 10.</div>
+        </div>
+    </div>
+
+    <!-- Iuran -->
+    <div class="card">
+        <h2><span class="icon">🏦</span> Informasi Iuran</h2>
+        <table class="iuran-table">
+            <tr>
+                <th>Jenis</th>
+                <th>Nominal</th>
+                <th>Jatuh Tempo</th>
+            </tr>
+            <tr>
+                <td>Iuran RT</td>
+                <td class="nominal">Rp 25.000</td>
+                <td>Tanggal 10</td>
+            </tr>
+            <tr>
+                <td>Kebersihan</td>
+                <td class="nominal">Rp 20.000</td>
+                <td>Tanggal 10</td>
+            </tr>
+            <tr>
+                <td>Keamanan</td>
+                <td class="nominal">Rp 15.000</td>
+                <td>Tanggal 10</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Kontak -->
+    <div class="card">
+        <h2><span class="icon">📞</span> Kontak Darurat</h2>
+        <div class="kontak-grid">
+            <div class="kontak-item">
+                <span class="k-icon">📱</span>
+                <div class="k-info">
+                    <div class="k-label">Ketua RT</div>
+                    <div class="k-value">08xx-xxxx-xxxx</div>
+                </div>
+            </div>
+            <div class="kontak-item">
+                <span class="k-icon">👮</span>
+                <div class="k-info">
+                    <div class="k-label">Polisi</div>
+                    <div class="k-value">110</div>
+                </div>
+            </div>
+            <div class="kontak-item">
+                <span class="k-icon">🚒</span>
+                <div class="k-info">
+                    <div class="k-label">Pemadam</div>
+                    <div class="k-value">113</div>
+                </div>
+            </div>
+            <div class="kontak-item">
+                <span class="k-icon">🚑</span>
+                <div class="k-info">
+                    <div class="k-label">Ambulans</div>
+                    <div class="k-value">118 / 119</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Galeri -->
+    <div class="card">
+        <h2><span class="icon">📸</span> Galeri Kegiatan</h2>
+        <div class="galeri-grid">
+            <div class="galeri-item">🏘️</div>
+            <div class="galeri-item">🤝</div>
+            <div class="galeri-item">🎉</div>
+            <div class="galeri-item">🧹</div>
+            <div class="galeri-item">📸</div>
+            <div class="galeri-item">🌳</div>
+        </div>
+        <p style="font-size:12px;color:#aaa;margin-top:10px;text-align:center;">Ganti dengan foto kegiatan warga</p>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    © 2026 RT 004 RW 007 Gang Kenanga Hijau<br>
+    Dikelola oleh Pengurus RT 004<br>
+    <a href="#">Kembali ke Atas ↑</a>
+</div>
+
+</body>
+</html>
